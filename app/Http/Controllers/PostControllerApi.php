@@ -57,8 +57,8 @@ class PostControllerApi extends Controller
         $fileName = rand(1, 100000) . '_' . $file->getClientOriginalName();
 
         try {
-            $path = Storage::disk('s3')->putFileAs('post_pictures', $file, $fileName);
-            $fileUrl = Storage::disk('s3')->url($path);
+            $path = Storage::disk('public')->putFileAs('post_pictures', $file, $fileName);
+            $fileUrl = Storage::disk('public')->url($path);
         } catch (Exception $e) {
             return response()->json([
                 'code' => 2,
@@ -137,16 +137,16 @@ class PostControllerApi extends Controller
                 if ($request->hasFile('image')) {
                     try {
                         if ($post->image) {
-                            $baseUrl = Storage::disk('s3')->url($post->image);
+                            $baseUrl = Storage::disk('public')->url($post->image);
                             $oldPath = str_replace($baseUrl, '', $post->image);
-                            if (Storage::disk('s3')->exists($oldPath)) {
-                                Storage::disk('s3')->delete($oldPath);
+                            if (Storage::disk('public')->exists($oldPath)) {
+                                Storage::disk('public')->delete($oldPath);
                             }
                         }
                         $file = $request->file('image');
                         $fileName = rand(1, 100000) . '_' . $file->getClientOriginalName();
-                        $path = Storage::disk('s3')->putFileAs('post_pictures', $file, $fileName);
-                        $post->image = Storage::disk('s3')->url($path);
+                        $path = Storage::disk('public')->putFileAs('post_pictures', $file, $fileName);
+                        $post->image = Storage::disk('public')->url($path);
                     }catch (Exception $e) {
                         return response()->json(['message' => 'Error uploading image: ',
                             'error' => ['code' => $e->getCode(), 'message' => $e->getMessage()]], 500);
