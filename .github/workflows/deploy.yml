@@ -31,8 +31,8 @@ jobs:
           set -euo pipefail
           git -C /var/www/Ruta_Laravel pull --ff-only origin main
           cd /root
-          docker-compose build ruta-backend
-          docker-compose up -d ruta-backend
+          docker compose build ruta-backend
+          docker compose up -d ruta-backend
           docker exec ruta-backend php artisan migrate --force
           docker exec ruta-backend php artisan config:cache
           docker exec ruta-backend php artisan route:cache
